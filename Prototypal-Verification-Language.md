@@ -1,0 +1,6 @@
+This page discusses the language features of PVL, the Prototypal Verification Language. In particular, it discusses design choices and gives some detail on the implementation.
+
+### Postfix operators
+PVL has support for the postfix incremental and decremental operators, which are `x++` and `x--`. However, these two constructs are implemented as statements rather than expressions; they are simply syntactic sugar for `x := x + 1` and `x := x - 1`, respectively. Currently, VerCors does not support expressions with side-effects, and an expression `x++` (actually, `x := x + 1` is also considered an expression in Java) would have the side-effect of updating `x`. For this reason, the prefix versions, `++x` and `--x` are also not implemented.
+
+Implementing support for expressions with side-effects is mostly an engineering effort, not so much a theoretical problem. One could simply transform Java programs that use expressions with side-effects to equivalent programs without such expressions (as a pre-processing step in VerCors). This could perhaps be done as a Master's project.
