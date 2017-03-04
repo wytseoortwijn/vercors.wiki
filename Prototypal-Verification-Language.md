@@ -1,4 +1,4 @@
-This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. In particular, it discusses design choices and gives some detail on the implementation.
+This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. In particular, it elaborates on design choices and gives implementation details.
 
 ### Syntax highlighting
 
