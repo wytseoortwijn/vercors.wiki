@@ -47,3 +47,5 @@ assert tail(s) == seq<int> { };
 ```
 
 VerCors does not yet permit indexed-based notations for sequences like in Dafny. For example, `s[1]` might denote the second element of `s`. Furthermore a slicing notation might be introduced, e.g. `s[2..]` could denote the subsequence of `s` starting from index `2`. Indexed-based notations may be a nice future enhancement.
+
+Another nice future enhancement would be an append operator `::`, so that `2 :: s` would be equal to `seq<int> { 2 } + s`. Then `head(2 :: s) = 2` and `tail(2 :: s) = s`. 
