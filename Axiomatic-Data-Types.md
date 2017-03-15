@@ -48,7 +48,7 @@ seq<int> s = seq<int> { };
 assert tail(s) == seq<int> { };
 ```
 
-#### Future enhancements
+#### Possible future enhancements
 
 There is currently no alternative notation to construct sequences from elements, like `[1,2,3]`, but this would be a nice enhancement. 
 
