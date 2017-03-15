@@ -41,7 +41,7 @@ assert head(s) == 1;
 assert tail(s) == seq<int> { 2, 3 };
 ```
 
-The tail of an empty sequence is empty:
+The head of an empty sequence is undefined. The tail of an empty sequence is empty:
 
 ```java
 seq<int> s = seq<int> { };
