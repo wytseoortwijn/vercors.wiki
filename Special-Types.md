@@ -9,7 +9,7 @@ Sequences of type `T` can be constructed using the notation `seq<T> { E_0, ..., 
 seq<int> s = seq<int> { 1, 2, 3 };
 ```
 
-Naturally, the notation `seq<T> { }` is used to construct an _empty sequence_ of type `T`. Currently there is no alternative notation to construct sequences from elements, like `[1,2,3]`, but this would be a nice enhancement. 
+Naturally, the notation `seq<T> { }` is used to construct an _empty sequence_ of type `T`. Currently there is no alternative notation to construct sequences from elements, like `[1,2,3]`, but this would be a nice future enhancement. 
 
 Two sequences `s1` and `s2` are equal of they are equal pair-wise. For this the standard notation `s1 == s2` is used. The notation `|s|` is used to obtain the _length_ of a sequence `s`. In PVL one could for example verify:
 
@@ -45,3 +45,5 @@ The tail of an empty sequence is empty:
 seq<int> s = seq<int> { };
 assert tail(s) == seq<int> { };
 ```
+
+VerCors does not yet permit indexed-based notations for sequences like in Dafny. For example, `s[1]` might denote the second element of `s`. Furthermore a slicing notation might be introduced, e.g. `s[2..]` could denote the subsequence of `s` starting from index `2`. Indexed-based notations may be a nice future enhancement.
