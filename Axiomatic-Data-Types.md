@@ -1,4 +1,4 @@
-This page discusses the axiomatic data types (ADTs) supported in VerCors. Some of these ADTs like sequences and sets are natively supported by the Viper toolset, the main back-end of VerCors. ADTs that are not natively supported, like matrices, vectors, and option types, are specified as _domains_ in the `config/prelude.sil` file (in the Silver language provided by Viper). During the translation steps in VerCors, the `SilverClassReduction` class includes all domains that are used in the input program.
+This page discusses the axiomatic data types (ADTs) that are supported in VerCors. Some of these ADTs like sequences and sets are natively supported by the Viper toolset, the main back-end of VerCors. ADTs that are not natively supported, like matrices, vectors, and option types, are specified as _domains_ in the `config/prelude.sil` file (in the Silver language provided by Viper). During the translation steps in VerCors, the `SilverClassReduction` class includes all domains that are used in the input program.
 
 ## Sequences
 
