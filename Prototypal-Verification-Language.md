@@ -1,6 +1,6 @@
 This page discusses the language features of PVL, the Prototypal Verification Language of VerCors. In particular, it elaborates on design choices and gives implementation details.
 
-### Syntax highlighting
+#### Syntax highlighting
 
 VerCors provides syntax highlighting support for PVL in TextMate 2 (MacOS X) and Sublime Text (Linux and Windows) as a TextMate Bundle. The bundle is located at `./util/VercorsPVL.tmbundle`. On MacOS X for TextMate 2 one can simply double click the `.tmbundle` file to install it. Sublime Tex requires you to copy the bundle content to some directory:
 
