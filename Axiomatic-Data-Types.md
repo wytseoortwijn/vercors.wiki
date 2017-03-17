@@ -56,4 +56,4 @@ VerCors does not yet permit indexed-based notations for sequences like in Dafny.
 
 Another enhancement would be an append operator `::`, so that `2 :: s` would be equal to `seq<int> { 2 } + s`. Then `head(2 :: s) == 2` and `tail(2 :: s) == s`. Providing support for `::` does not seem that hard, merely a matter of syntactic transformation.
 
-Like in Dafny we could give support for the _membership operators_ `in` and `!in`, so that `v in s` equals `true` only if `v` is contained in `s` (and naturally `v !in s` only if `!(v in s)`).
+Like in Dafny we could give support for the _membership operators_ `in` and `!in`, so that `v in s` equals `true` only if `v` is contained in `s` (and likewise `v !in s` only if `!(v in s)`).
