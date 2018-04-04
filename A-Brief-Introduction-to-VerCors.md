@@ -74,7 +74,7 @@ void incr(int n) {
 }
 ```
 
-VerCors is able to verify the example given above. However, less permission for `this.val` is ensured then is required, meaning that any thread that calls `c.incr` will need to give up write permission for `c.val`, but only receives read permission back after `incr` has terminated. So this example has a _permission leak_. Recall that threads need full permission in order to write to shared heap locations, so essentially, calling `c.incr` has the effect of losing the ability to ever write to `c.val` again. In some cases this can be problematic, while in other cases this can be helpful; losing permissions in such a way causes shared-memory to become read-only, specification-wise. However, in the scenario given below the permission leak will prevent successful verification:
+VerCors is able to verify the example program given above. However, less permission for `this.val` is ensured then is required, meaning that any thread that calls `c.incr` will need to give up write permission for `c.val`, but only receives read permission back in return, after `incr` has terminated. So this example has a _permission leak_. Recall that threads need full permission in order to write to shared heap locations, so essentially, calling `c.incr` has the effect of losing the ability to ever write to `c.val` again. In some cases this can be problematic, while in other cases this can be helpful, as losing permissions in such a way causes shared-memory to become read-only, specification-wise. However, in the scenario given below the permission leak will prevent successful verification:
 ```java
 requires Perm(this.val, 1);
 ensures Perm(this.val, 1/2);
@@ -89,4 +89,6 @@ void incr2(int n) {
 }
 ```
 
+In the `incr2` method, the first call `incr(n)` will consume write permission for `this.val`, but only produce read permission in return. Therefore, the requirements of the second call `incr(n)` can not be satisfied, which causes the verification to be unsuccessful.
 
+As a side note, from a logical perspective, VerCors is based on an _intuitionistic_ separation logic, rather than a classical separation logic. In classical separation logic permissions can not leak or become lost; the exact ownership resources of all shared memory needs to be defined precisely. Intuitionistic separation logic allows to lose resources, like what happens in our last example, and thereby comes closer to the way garbage-collecting languages like Java handle memory.
