@@ -36,6 +36,7 @@ class Counter {
 
   requires Perm(this.val, 1);
   ensures Perm(this.val, 1);
+  ensures this.val == \old(this.val) + n;
   void incr(int n) {
     this.val = this.val + n;
   }
@@ -49,6 +50,7 @@ Let us now go a bit deeper into the ownership system of VerCors. If one has a pe
 ```java
 requires Perm(this.val, 1/2) ** Perm(this.val, 1/2);
 ensures Perm(this.val, 1/2) ** Perm(this.val, 1/2);
+ensures this.val == \old(this.val) + n;
 void incr(int n) {
   this.val = this.val + n;
 }
@@ -59,6 +61,7 @@ One may also try to verify the following alteration, which obviously does not pa
 ```java
 requires Perm(this.val, 1/2);
 ensures Perm(this.val, 1/2);
+ensures this.val == \old(this.val) + n;
 void incr(int n) {
   this.val = this.val + n;
 }
@@ -69,6 +72,7 @@ So what about the following change? Can VerCors successfully verify the followin
 ```java
 requires Perm(this.val, 1);
 ensures Perm(this.val, 1/2);
+ensures this.val == \old(this.val) + n;
 void incr(int n) {
   this.val = this.val + n;
 }
@@ -78,6 +82,7 @@ VerCors is able to verify the example program given above. However, less permiss
 ```java
 requires Perm(this.val, 1);
 ensures Perm(this.val, 1/2);
+ensures this.val == \old(this.val) + n;
 void incr(int n) {
   this.val = this.val + n;
 }
