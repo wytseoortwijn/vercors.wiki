@@ -64,7 +64,7 @@ void incr(int n) {
 }
 ```
 
-So what about the following change? Does this pass?
+So what about the following change? Does VerCors verify the following program?
 ```java
 requires Perm(this.val, 1);
 ensures Perm(this.val, 1/2);
