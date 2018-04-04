@@ -25,6 +25,8 @@ class Counter {
   }
 }
 ```
+Note that, even though PVL supports basic object-orientation, PVL does not have access level modifiers like `public`, `private` or `protected`. Instead, every field and method of a class is public, including the field `val` and the method `incr` in the example presented above.
+
 If you wish, you can store this file as, say, `counter.pvl`, and try to run VerCors on this file by running `vct --silicon counter.pvl` in a console (assuming you have VerCors installed). This program currently does not contain any annotations, but we will annotate the program to verify the following simple property: after calling the `incr` function, the value of `val` has been increased by an amount `n`.
 
-
+However, if you run VerCors on this example, as it is now, you will see that VerCors fails to verify the correctness of the program and report an 'AssignmentFailed' error, since the caller of the method has insufficient permission to access `this.val`. 
