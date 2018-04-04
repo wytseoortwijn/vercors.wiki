@@ -74,3 +74,19 @@ void incr(int n) {
 }
 ```
 
+VerCors is able to verify the example given above. However, less permission for `this.val` is ensured then is required, meaning that any thread that calls `c.incr` will need to give up write permission for `c.val`, but only receives read permission back after `incr` has terminated. So this example has a _permission leak_. Recall that threads need full permission in order to write to shared heap locations, so essentially, calling `c.incr` has the effect of losing the ability to ever write to `c.val` again. In some cases this can be problematic, while in other cases this can be helpful; losing permissions in such a way causes shared-memory to become read-only, specification-wise. However, in the scenario given below the permission leak will prevent successful verification:
+```java
+requires Perm(this.val, 1);
+ensures Perm(this.val, 1/2);
+void incr(int n) {
+  this.val = this.val + n;
+}
+
+requires Perm(this.val, 1);
+void incr2(int n) {
+  incr(n);
+  incr(n);
+}
+```
+
+
