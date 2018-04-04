@@ -120,3 +120,12 @@ void incr(int n) {
 ```
 
 VerCors enforces that shared-memory accesses are _framed_ by ownership resources. Before accessing `this.val` in the first `ensures` clause, the permissions for `this.val` must already be known! In the program given above, the access to `this.val` in the postcondition is _not_ framed by the ownership predicate: it comes too late.
+
+We end the section by mentioning some notational enhancements for handling with permissions. Instead of writing `Perm(o.f, 1)`, one may also write `Perm(o.f, write)`, which is perhaps a more readable way to express write permission for `o.f`. Also, instead of `Perm(o.f, q)`, one may write `Value(o.f)` to express read permission to `o.f`, where the value of the fractional permission does not matter. Consequently, `Value` ownership predicates can be split indefinitely. Moreover, one may use the `context` keyword to abbreviate both `requires` and `ensures`. For example, the following program uses `context Perm(this.val, 1)` as an abbreviation for `requires Perm(this.val, 1); ensures Perm(this.val, 1)`.
+```java
+context Perm(this.val, 1);
+ensures this.val == \old(this.val) + n;
+void incr(int n) {
+  this.val = this.val + n;
+}
+```
