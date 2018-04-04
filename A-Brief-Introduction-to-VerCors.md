@@ -6,5 +6,4 @@ VerCors is a toolset for _static verification_, which means that VerCors analyse
 
 It is worth noting that VerCors is not the only tool that can perform static verification on annotated programs; there are actually many tools that can do a very similar job. Examples of such tools are: Dafny, OpenJML, KeY, VeriFast, and VCC. However, VerCors distinguishes by focussing on _different parallel and concurrent language constructs_ (e.g. Dafny, OpenJML, and KeY only allow verifying sequential programs) of _high-level programming languages_ (e.g. VCC only allows to verify C programs). Moreover, VerCors is not designed to be language-dependent, but instead focusses on verification techniques for _general_ concurrency patterns.
 
-In order to 
-
+Reasoning about the concurrent interactions of programs involves establishing that the actions of one thread do not invalidate the properties and invariants maintained by all the other threads. To deal with this, VerCors uses _concurrent separation logic (CSL)_ as its logical foundation. CSL is a program logic that has a very strong notion of ownership in the form of _permissions_. A thread can only read from, or write to, shared memory if it owns enough permission to do so.
