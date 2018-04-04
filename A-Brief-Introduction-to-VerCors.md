@@ -55,7 +55,7 @@ void incr(int n) {
 ```
 For splitting and merging we use the `**` operator, which is known as the _separating conjunction_, a connective from separation logic. A formula of the form `P ** Q` can be read as: "_`P`, and separately `Q`_", and comes somewhat close to the standard logical conjunction. In essence, `P ** Q` expresses that the subformulas `P` and `Q` both hold, and in addition, that all ownership resources in `P` and `Q` are together _disjoint_, meaning that all the permission components together do not exceed `1` for any field.
 
-One may also try to verify the following alteration, which obviously does not pass, since write permission for `this.val` is needed, but only read permission is obtained by the precondition. VerCors will again give an 'InsufficientPermission' failure on this example.
+One may also try to verify the following alteration, which obviously does not pass, since write permission for `this.val` is needed, but only read permission is obtained via the precondition. VerCors will again give an 'InsufficientPermission' failure on this example.
 ```java
 requires Perm(this.val, 1/2);
 ensures Perm(this.val, 1/2);
