@@ -97,3 +97,26 @@ void incr2(int n) {
 In the `incr2` method, the first call `incr(n)` will consume write permission for `this.val`, but only produce read permission in return. Therefore, the requirements of the second call `incr(n)` can not be satisfied, which causes the verification to be unsuccessful.
 
 As a side note, from a logical perspective, VerCors is based on an _intuitionistic_ separation logic, rather than a classical separation logic. In classical separation logic permissions can not leak or become lost; the exact ownership resources of all shared memory needs to be defined precisely. Intuitionistic separation logic allows to lose resources, like what happens in our last example, and thereby comes closer to the way garbage-collecting languages like Java handle memory.
+
+Let us consider one last variant on the counter program before moving to the next topic. Consider the following variant on our program. Would this verify?
+```java
+requires Perm(this.val, 1);
+ensures this.val == \old(this.val) + n;
+void incr(int n) {
+  this.val = this.val + n;
+}
+```
+
+This program does not verify and gives an 'InsufficientPermission' failure when given to VerCors. The reason is that, also in the specifications one can not read from shared-memory without the required permissions. In this program, the `ensures` clause accesses `this.val`, however no ownership for `this.val` is ensured by the `incr` method. Note that, without a notion of ownership, one can not establish the postcondition: perhaps some other thread changed the contents of `this.val` while evaluating the postcondition. By having a notion of ownership, no other thread can change the contents of `this.val` while we evaluate the postcondition of the call, since no other threads can have resources to do so.
+
+Moreover, the order of specifying permissions and functional properties does matter. For example, the following program also does not verify, even though it ensures enough permissions to establish the postcondition:
+```java
+requires Perm(this.val, 1);
+ensures this.val == \old(this.val) + n;
+ensures Perm(this.val, 1);
+void incr(int n) {
+  this.val = this.val + n;
+}
+```
+
+VerCors enforces that shared-memory accesses are _framed_ by ownership resources. Before accessing `this.val` in the first `ensures` clause, the permissions for `this.val` must already be known! In the program given above, the access to `this.val` in the postcondition is _not_ framed by the ownership predicate: it comes too late.
