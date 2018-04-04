@@ -41,4 +41,6 @@ class Counter {
   }
 }
 ```
-We added two things to the counter program. The first is a `requires` clause, which is a _precondition_ expressing that `incr` can only be called when the calling thread has permission to write to `val`. The second is an `ensures` clause, which is a _postcondition_ expressing that, given that the `incr` function terminates (which is trivial in the above example), the function ensures write permission for `val` to the thread that made the call to `incr`. We refer to the set of pre- and postconditions of a method as the _method contract_.
+We added two things to the counter program. The first is a `requires` clause, which is a _precondition_ expressing that `incr` can only be called when the calling thread has permission to write to `val`. The second is an `ensures` clause, which is a _postcondition_ expressing that, given that the `incr` function terminates (which is trivial in the above example), the function ensures write permission for `val` to the thread that made the call to `incr`. We refer to the set of pre- and postconditions of a method as the _method contract_. If you run this annotated program with VerCors, you will see that it now passes.
+
+Observe that the clause `Perm(this.val, 1)` 
