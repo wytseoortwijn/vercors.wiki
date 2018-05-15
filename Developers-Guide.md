@@ -19,3 +19,5 @@ Second:
 2. Add the official Silver repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/silver`.
 3. Switch to the VerCors branch: `git checkout vercors`.
 4. Fetch all changes from the official Silver repository: `git fetch upstream`.
+5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually. There are numerous ways to do this; if you do not know how to resolve merge conflicts, try to find some information on how to use the `git mergetool` command.
+6. Make sure that the merge did not break the 
