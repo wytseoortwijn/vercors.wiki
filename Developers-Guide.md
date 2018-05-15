@@ -10,7 +10,11 @@ The advantage of using subrepo's to host the Viper modules inside VerCors is tha
 2. Inside the VerCors repository, the sub-repo's for the (auxiliary) Viper modules should be pulled and updated using git-subrepo.
 
 ## Updating the Auxiliary Viper Modules
+First:
+1. Clone the "viper-api-git" module: `git clone git@bitbucket.org:vercors/viper-api-git.git viper-api`. Make sure not to forget the `viper-api` part; we need the repo to be cloned in a directory named `./viper-api`.
+2. While in that repo, switch to the VerCors branch: `git checkout vercors`.
 
+Second:
 1. Clone the auxiliary Silver module: `git clone git@bitbucket.org:vercors/silver-git.git`.
 2. Add the official Silver repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/silver`.
 3. Switch to the VerCors branch: `git checkout vercors`.
