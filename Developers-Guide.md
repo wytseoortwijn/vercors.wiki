@@ -1,4 +1,4 @@
-# Updating the Viper Modules
+# Updating the Viper Backend
 
 This chapter discusses how to update the Viper modules within the VerCors repository. First of all, the VerCors repository is hosted in Git, while the repositories of the Viper project are hosted on Mercurial [here](https://bitbucket.org/viperproject) (Mercurial is a different version control system). In order to interact with the Mercurial repositories, we use the following Git extensions:
 - [git-remote-hg](https://github.com/felipec/git-remote-hg), which is a bridge between Git and Mercurial. Once installed, it allows you to clone, fetch and push to and from Mercurial repositories as if they were Git ones.
@@ -8,3 +8,9 @@ The advantage of using subrepo's to host the Viper modules inside VerCors is tha
 
 1. Updating the auxiliary repositories for the Viper modules. The following section explains how to do this. These updates are not done using git-subrepo, but rather by using standard Git, since it has better merging support.
 2. Inside the VerCors repository, the sub-repo's for the (auxiliary) Viper modules should be pulled and updated using git-subrepo.
+
+## Updating the Auxiliary Viper Modules
+
+1. Clone the auxiliary Silver module: `git@bitbucket.org:vercors/silver-git.git`.
+2. Add the official Silver repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/silver`.
+3. Switch to the "vercors" branch: `git checkout vercors`.
