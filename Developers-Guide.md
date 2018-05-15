@@ -2,4 +2,9 @@
 
 This chapter discusses how to update the Viper modules within the VerCors repository. First of all, the VerCors repository is hosted in Git, while the repositories of the Viper project are hosted on Mercurial [here](https://bitbucket.org/viperproject) (Mercurial is a different version control system). In order to interact with the Mercurial repositories, we use the following Git extensions:
 - [git-remote-hg](https://github.com/felipec/git-remote-hg), which is a bridge between Git and Mercurial. Once installed, it allows you to clone, fetch and push to and from Mercurial repositories as if they were Git ones.
-- 
+- [git-subrepo](https://github.com/ingydotnet/git-subrepo), enabling you to clone an external repo into a subdirectory of your repo. The Viper modules in the VerCors repo, located under the `./viper` directory, are sub-repositories.
+
+The advantage of using subrepo's to host the Viper modules inside VerCors is that changes done by Viper can quite easily be pulled into VerCors using Git. However, the disadvantage is that git-subrepo is rather limited in the amount of merge problems it is able to survive, which may make updating the Viper modules quite tricky. To somewhat ease these merging problems, an extra auxiliary Git repository is maintained [here](https://bitbucket.org/vercors) in Bitbucket for each of the Viper modules (note, these are private repositories, ask the developers if you require access to there). These auxiliary repositories are used as subrepo's in the VerCors project, rather than directly using the official Viper repositories. Updating the Viper modules in VerCors therefore mainly consists of the following two steps:
+
+1. Updating the auxiliary repositories for the Viper modules. The following section explains how to do this. These updates are not done using git-subrepo, but rather by using standard Git, since it has better support for merging.
+2. Inside the VerCors repository, the sub-repo's for the (auxiliary) Viper modules should be pulled and updated using git-subrepo.
