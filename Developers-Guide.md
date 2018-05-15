@@ -15,7 +15,7 @@ First:
 2. While in that repo, switch to the VerCors branch: `git checkout vercors`.
 
 Second:
-1. Clone the auxiliary Silver module: `git clone git@bitbucket.org:vercors/silver-git.git`.
+1. Clone the auxiliary Silver module: `git clone git@bitbucket.org:vercors/silver-git.git silver`. Make sure not to forget the `silver` part at the end.
 2. Add the official Silver repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/silver`.
 3. Switch to the VerCors branch: `git checkout vercors`.
 4. Fetch all changes from the official Silver repository: `git fetch upstream`.
