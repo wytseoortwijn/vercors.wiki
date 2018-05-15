@@ -14,3 +14,4 @@ The advantage of using subrepo's to host the Viper modules inside VerCors is tha
 1. Clone the auxiliary Silver module: `git clone git@bitbucket.org:vercors/silver-git.git`.
 2. Add the official Silver repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/silver`.
 3. Switch to the VerCors branch: `git checkout vercors`.
+4. Get all changes from the official Silver repository: `git fetch upstream`.
