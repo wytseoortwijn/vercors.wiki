@@ -14,7 +14,7 @@ First:
 1. Clone the "viper-api-git" module: `git clone git@bitbucket.org:vercors/viper-api-git.git viper-api`. Make sure not to forget the `viper-api` part; we need the repo to be cloned in a directory named `./viper-api`.
 2. While in that repo, switch to the VerCors branch: `git checkout vercors`.
 
-Second:
+### Updating Silver
 1. Clone the auxiliary Silver module: `git clone git@bitbucket.org:vercors/silver-git.git silver`. Make sure not to forget the `silver` part at the end.
 2. Add the official Silver repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/silver`.
 3. Switch to the VerCors branch: `git checkout vercors`.
@@ -23,5 +23,9 @@ Second:
 6. Test whether the Silicon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, which is quite likely, you must resolve those first before continuing. These building errors are most likely to occur in files inside the `src/main/scala/viper/api` directory (the `viper.api` package), which contains the API code that glues VerCors to (the Silver module of) Viper. It may be helpful to use Eclipse for fixing errors; see the manual on how to establish this.
 7. Commit all the files that you have changed using `git add -u`, followed by `git commit` (thereby adding some message) and `git pull` (note, we should later do this via pull requests instead).
 
-Third:
+### Updating Silicon
 1. Clone the auxiliary Silicon module: `git clone git@bitbucket.org:vercors/silicon-git.git silicon`. Make sure not to forget the `silver` part at the end.
+2. Add the official Silver repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/silicon`.
+3. Switch to the VerCors branch: `git checkout vercors`.
+4. Fetch all changes from the official Silicon repository: `git fetch upstream`.
+5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually.
