@@ -31,3 +31,11 @@ First:
 5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually.
 6. Test whether the Silicon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, which is quite likely, you must resolve those first before continuing.
 7. After having a successful build, commit all changes.
+
+### Updating Carbon
+1. Clone the auxiliary Carbon module: `git clone git@bitbucket.org:vercors/carbon-git.git carbon`. Make sure not to forget the `carbon` part at the end.
+2. Add the official Carbon repository as a remote: `git remote add upstream hg::ssh://hg@bitbucket.org/viperproject/carbon`.
+3. Switch to the VerCors branch: `git checkout vercors`.
+4. Fetch all changes from the official Carbon repository: `git fetch upstream`.
+5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually.
+6. Test whether the Carbon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, resolve those first.
