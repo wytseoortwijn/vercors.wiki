@@ -27,7 +27,7 @@ First you must clone the "viper-api-git" module: `git clone git@bitbucket.org:ve
 3. Switch to the VerCors branch: `git checkout vercors`.
 4. Fetch all changes from the official Silicon repository: `git fetch upstream`.
 5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually.
-6. Test whether the Silicon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, which is quite likely, you must resolve those first before continuing.
+6. Test whether the Silicon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, which is quite likely, you must resolve those first before continuing. If you experience problems, take a look at the `README.md` file of Silicon, as it explains how Silicon should be build. In particular, the current version of Silicon (at the time of writing) requires you to make a symbolic link to the Silver directory.
 7. After having a successful build, commit all changes.
 
 ### Updating Carbon
@@ -36,4 +36,4 @@ First you must clone the "viper-api-git" module: `git clone git@bitbucket.org:ve
 3. Switch to the VerCors branch: `git checkout vercors`.
 4. Fetch all changes from the official Carbon repository: `git fetch upstream`.
 5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually.
-6. Test whether the Carbon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, resolve those first.
+6. Test whether the Carbon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, resolve those first. If you experience problems here, take a look at the build instructions for Carbon in the `README.md` file.
