@@ -42,7 +42,7 @@ First you must clone the "viper-api-git" module: `git clone git@bitbucket.org:ve
 In the previous steps you have updated the auxiliary Viper repositories. These steps will guide you to integrate these auxiliary repos in the VerCors project.
 1. While inside the VerCors repo with a console, first make a new branch for the viper update: `git checkout viperupdate`.
 2. Make sure your new branch is up-to-date with the master branch of VerCors: `git fetch upstream`, `git merge upstream/master`.
-3. Push all local changes of subrepo's within VerCors: `git subrepo push --all`.
+3. It may be possible that there are _local_ changes to the subrepo's that are not yet in the Bitbucket modules. If this is the case, first run `git subrepo push --all` to push all local changes to Bitbucket. Note that this may lead to additional conflict handling. In general, try to make all updates to the VerCors/Viper connection in the Bitbucket modules to avoid additional complications.
+4. Pull the updated subrepo's inside VerCors using `git subrepo pull --all`.
 4. 
-
 
