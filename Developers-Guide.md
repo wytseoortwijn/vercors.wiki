@@ -37,3 +37,12 @@ First you must clone the "viper-api-git" module: `git clone git@bitbucket.org:ve
 4. Fetch all changes from the official Carbon repository: `git fetch upstream`.
 5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually.
 6. Test whether the Carbon module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, resolve those first. If you experience problems here, take a look at the build instructions for Carbon in the `README.md` file.
+
+## Merging the auxiliary repos in VerCors
+In the previous steps you have updated the auxiliary Viper repositories. These steps will guide you to integrate these auxiliary repos in the VerCors project.
+1. While inside the VerCors repo with a console, first make a new branch for the viper update: `git checkout viperupdate`.
+2. Make sure your new branch is up-to-date with the master branch of VerCors: `git fetch upstream`, `git merge upstream/master`.
+3. Push all local changes of subrepo's within VerCors: `git subrepo push --all`.
+4. 
+
+
