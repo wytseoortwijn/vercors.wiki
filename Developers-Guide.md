@@ -19,7 +19,7 @@ First you must clone the "viper-api-git" module: `git clone git@bitbucket.org:ve
 4. Fetch all changes from the official Silver repository: `git fetch upstream`.
 5. Merge all the changes you just fetched: `git merge upstream/master`. It is quite likely that merge conflicts occur that need to be resolved manually. There are numerous ways to do this; if you do not know how to resolve merge conflicts, try to find some information on how to use the `git mergetool` command.
 6. Test whether the Silver module can still be build after the merge by running `sbt clean`, followed by `sbt compile`. If you encounter building errors, which is quite likely, you must resolve those first before continuing. These building errors are most likely to occur in files inside the `src/main/scala/viper/api` directory (the `viper.api` package), which contains the API code that glues VerCors to (the Silver module of) Viper. It may be helpful to use Eclipse for fixing errors; see the manual on how to establish this.
-7. Commit all the files that you have changed using `git add -u`, followed by `git commit` (thereby adding some message) and `git pull` (note, we should later do this via pull requests instead).
+7. Commit all the files that you have changed using `git add -u`, followed by `git commit` (thereby adding some message) and `git push` (note, we should later do this via pull requests instead).
 
 ### Updating Silicon
 1. Clone the auxiliary Silicon module: `git clone git@bitbucket.org:vercors/silicon-git.git silicon`. Make sure not to forget the `silver` part at the end.
